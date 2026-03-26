@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkLeaf - Employee Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style1.css') }}"
+    />
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-leaf"></i>SparkLeaf
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-login">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <h1 data-aos="fade-down" data-aos-duration="1000">
+                Welcome to SparkLeaf Employee Management System
+            </h1>
+            <p data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                Efficiently manage your team, track performance, and simplify HR tasks — all in one place.
+            </p>
+            <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                <a href="/manage" class="btn btn-primary-hero btn-hero">
+                    <i class="fas fa-rocket"></i> Get Started
+                </a>
+                <a href="#about" class="btn btn-outline-hero btn-hero">
+                    <i class="fas fa-info-circle"></i> Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Why Choose SparkLeaf?</h2>
+                <p>Powerful features designed to streamline your HR operations</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Smart Employee Records</h3>
+                        <p>Maintain comprehensive employee profiles with complete history, documents, and performance data at your fingertips.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Performance Insights</h3>
+                        <p>Track employee performance with real-time analytics and detailed reports to make informed decisions.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Secure Data Storage</h3>
+                        <p>Enterprise-grade security ensures your sensitive employee data is protected with encryption and regular backups.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h3>Easy Access Dashboard</h3>
+                        <p>Intuitive dashboard provides quick access to all essential information with customizable views and filters.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop" alt="Team collaboration" class="about-image">
+                </div>
+                <div class="col-lg-6 about-content" data-aos="fade-left">
+                    <h2>About SparkLeaf</h2>
+                    <p>
+                        SparkLeaf is a cutting-edge employee management platform designed to revolutionize how organizations handle HR operations. Built with modern technology and user-centric design, we empower businesses to focus on what matters most—their people.
+                    </p>
+                    <p>
+                        Our comprehensive suite of tools simplifies everything from employee onboarding to performance tracking, making HR management effortless and efficient. With SparkLeaf, you gain complete visibility into your workforce while reducing administrative overhead.
+                    </p>
+                    <ul class="about-list">
+                        <li><i class="fas fa-check-circle"></i> Automated HR workflows and processes</li>
+                        <li><i class="fas fa-check-circle"></i> Real-time employee data synchronization</li>
+                        <li><i class="fas fa-check-circle"></i> Customizable reporting and analytics</li>
+                        <li><i class="fas fa-check-circle"></i> Mobile-friendly interface for on-the-go access</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row footer-content">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5><i class="fas fa-leaf"></i> SparkLeaf</h5>
+                    <p style="color: #BDC3C7;">
+                        Transforming employee management with innovative solutions for modern businesses.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="/"><i class="fas fa-angle-right"></i> Home</a></li>
+                        <li><a href="/manage"><i class="fas fa-angle-right"></i> Manage Employees</a></li>
+                        <li><a href="/dashboard"><i class="fas fa-angle-right"></i> Dashboard</a></li>
+                        <li><a href="#about"><i class="fas fa-angle-right"></i> About Us</a></li>
+                        <li><a href="#contact"><i class="fas fa-angle-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Info</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> contact@sparkleaf.co.in</li>
+                        <li><i class="fas fa-phone"></i> +91 98123 4678 </li>
+                        <li><i class="fas fa-map-marker-alt"></i> B-72, Sector 63,
+                            Noida,<br> Uttar Pradesh - 201301 </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SparkLeaf. All rights reserved. | 
+                    <a href="#">Privacy Policy</a> | 
+                    <a href="#">Terms of Service</a> | 
+                    <a href="#">Support</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{ url_for('static', filename='js/script1.js') }}"></script>
+</body>
+</html>

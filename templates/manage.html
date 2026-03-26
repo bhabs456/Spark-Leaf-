@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SparkLeaf - Employee Management</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style1.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="/">
+          <i class="fas fa-leaf"></i>SparkLeaf
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="/">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/dashboard">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item">
+              <button class="btn btn-login">
+                <i class="fas fa-sign-in-alt"></i> Login
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-container">
+      <!-- Alert Container -->
+      <div id="alertContainer"></div>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1><i class="fas fa-users"></i> Employee Management System</h1>
+        <p class="mb-0">Manage and track all employees efficiently</p>
+      </div>
+
+      <!-- Controls Section -->
+      <div class="controls-section">
+        <div class="row align-items-center">
+          <div class="col-md-8 mb-3 mb-md-0">
+            <div class="input-group">
+              <span class="input-group-text"
+                ><i class="fas fa-search"></i
+              ></span>
+              <input
+                type="text"
+                id="searchInput"
+                class="form-control search-box"
+                placeholder="Search by name, department, or role..."
+              />
+            </div>
+          </div>
+          <div class="col-md-4 text-md-end">
+            <button
+              class="btn btn-primary"
+              data-bs-toggle="modal"
+              data-bs-target="#addEmployeeModal"
+            >
+              <i class="fas fa-plus"></i> Add Employee
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employee Table -->
+      <div class="table-container">
+        <div
+          id="noRecordFound"
+          class="alert alert-info text-center"
+          style="display: none"
+        >
+          <i class="fas fa-info-circle"></i> No records found matching your
+          search criteria.
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover" id="employeeTable">
+            <thead>
+              <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Role</th>
+                <th>Joining Date</th>
+                <th>Salary</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTableBody">
+              {% for emp in employees %}
+              <tr data-db-id="{{ emp.id }}">
+                <td>{{ emp.emp_id }}</td>
+                <td>{{ emp.name }}</td>
+                <td>{{ emp.email }}</td>
+                <td>{{ emp.department }}</td>
+                <td>{{ emp.role }}</td>
+                <td>{{ emp.joining_date }}</td>
+                <td>₹{{ "{:,.2f}" .format(emp.salary) }}</td>
+                <td>
+                  <span
+                    class="badge badge-{{ emp.status | lower | replace(' ', '-') }}"
+                    >{{ emp.status }}</span
+                  >
+                </td>
+                <td class="action-buttons">
+                  <div class="d-flex gap-2">
+                    <button
+                      class="btn btn-sm btn-edit"
+                      onclick="editEmployee(this)"
+                    >
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button
+                      class="btn btn-sm btn-delete"
+                      onclick="deleteEmployee(this)"
+                    >
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Employee Modal -->
+    <div class="modal fade" id="addEmployeeModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-user-plus"></i> Add New Employee
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="addEmployeeForm" method="POST" action="/add_employee">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Employee ID</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="addEmpId"
+                    readonly
+                    placeholder="Auto-generated"
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="addName"
+                    name="name"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Email</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="addEmail"
+                    name="email"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Department</label>
+                  <select
+                    class="form-select"
+                    id="addDepartment"
+                    name="department"
+                    required
+                  >
+                    <option value="">Select Department</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Sales">Sales</option>
+                    <option value="HR">HR</option>
+                    <option value="Finance">Finance</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Role</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="addRole"
+                    name="role"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Joining Date</label>
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="addJoiningDate"
+                    name="joining_date"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Salary</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="addSalary"
+                    name="salary"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Status</label>
+                  <select
+                    class="form-select"
+                    id="addStatus"
+                    name="status"
+                    required
+                  >
+                    <option value="Active">Active</option>
+                    <option value="On Leave">On Leave</option>
+                    <option value="Resigned">Resigned</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              onclick="addEmployee()"
+            >
+              Add Employee
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Employee Modal -->
+    <div class="modal fade" id="editEmployeeModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              <i class="fas fa-user-edit"></i> Edit Employee Details
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="editEmployeeForm">
+              <input type="hidden" id="editEmpIdHidden" />
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Employee ID</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="editEmpId"
+                    readonly
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="editName"
+                    name="name"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Email</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="editEmail"
+                    name="email"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Department</label>
+                  <select
+                    class="form-select"
+                    id="editDepartment"
+                    name="department"
+                    required
+                  >
+                    <option value="Engineering">Engineering</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Sales">Sales</option>
+                    <option value="HR">HR</option>
+                    <option value="Finance">Finance</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Role</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="editRole"
+                    name="role"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Joining Date</label>
+                  <input
+                    type="date"
+                    class="form-control"
+                    id="editJoiningDate"
+                    name="joining_date"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Salary</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="editSalary"
+                    name="salary"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Status</label>
+                  <select
+                    class="form-select"
+                    id="editStatus"
+                    name="status"
+                    required
+                  >
+                    <option value="Active">Active</option>
+                    <option value="On Leave">On Leave</option>
+                    <option value="Resigned">Resigned</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="updateEmployee()"
+            >
+              Update Employee
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+      <div class="container">
+        <div class="row footer-content">
+          <div class="col-md-4 mb-4 mb-md-0">
+            <h5><i class="fas fa-leaf"></i> SparkLeaf</h5>
+            <p style="color: #bdc3c7">
+              Transforming employee management with innovative solutions for
+              modern businesses.
+            </p>
+            <div class="social-icons">
+              <a href="#" class="social-icon"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-icon"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="social-icon"
+                ><i class="fab fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-md-4 mb-4 mb-md-0">
+            <h5>Quick Links</h5>
+            <ul class="footer-links">
+              <li>
+                <a href="/"><i class="fas fa-angle-right"></i> Home</a>
+              </li>
+              <li>
+                <a href="/manage"
+                  ><i class="fas fa-angle-right"></i> Manage Employees</a
+                >
+              </li>
+              <li>
+                <a href="/dashboard"
+                  ><i class="fas fa-angle-right"></i> Dashboard</a
+                >
+              </li>
+              <li>
+                <a href="#about"><i class="fas fa-angle-right"></i> About Us</a>
+              </li>
+              <li>
+                <a href="#contact"
+                  ><i class="fas fa-angle-right"></i> Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h5>Contact Info</h5>
+            <ul class="footer-links">
+              <li><i class="fas fa-envelope"></i> contact@sparkleaf.co.in</li>
+              <li><i class="fas fa-phone"></i> +91 98123 4678</li>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> B-72, Sector 63, Noida,<br />
+                Uttar Pradesh - 201301
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2025 SparkLeaf. All rights reserved. |
+            <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> |
+            <a href="#">Support</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
